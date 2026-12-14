@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="Dokumentasi proyek Smart Home Rendang / RendangIoT: konteks, peran, hasil, keterbatasan, dan tautan proyek.">
+  <title>Smart Home Rendang — Dokumentasi Proyek</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#isi">Lewati ke isi</a>
+  <header class="topbar">
+    <a class="brand" href="#atas" aria-label="Smart Home Rendang, ke atas">
+      <span class="brand-mark" aria-hidden="true">R<span>/</span></span>
+      <span class="brand-copy"><strong>RendangIoT</strong><small>CATATAN PROYEK</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="topbar-tag"><span class="live-dot" aria-hidden="true"></span> DOKUMENTASI PROYEK</span>
+      <a class="topbar-link" href="https://github.com/jowick-dem/RendangIoT" target="_blank" rel="noopener noreferrer">Buka repository <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="atas">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> KARYA <span class="crumb-sep">/</span> SISTEM IoT RUMAH</p>
+        <h1 id="page-title">Smart Home<br><em>Rendang.</em></h1>
+        <p class="hero-lede">Empat kanal lampu, suhu ruangan, dan akses gerbang—dirangkum dalam satu alur kendali berbasis ESP32 dan MQTT.</p>
+        <a class="hero-cta" href="#ringkasan">Jelajahi dokumentasi <span aria-hidden="true">↓</span></a>
+        <div class="hero-meta"><span>PROYEK IoT</span><span class="meta-dot">·</span><span>ESP32 + MQTT</span><span class="meta-dot">·</span><span>BAHASA INDONESIA</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Ilustrasi konseptual aliran dashboard, MQTT, dan perangkat ESP32">
+        <div class="visual-topline"><span>ALUR SISTEM / 01</span><span class="signal"><i></i><i></i><i></i><i></i></span></div>
+        <svg class="system-diagram" viewBox="0 0 520 300" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">Diagram konseptual Smart Home Rendang</title>
+          <desc id="diagram-desc">Dashboard web bertukar pesan melalui broker MQTT dengan kontroler ESP32. ESP32 terhubung ke empat kanal lampu, sensor DHT22, dan motor gerbang.</desc>
+          <defs>
+            <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d5ded4" opacity=".65"/></pattern>
+            <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#d08c51" stroke-width="1.4"/></marker>
+          </defs>
+          <rect width="520" height="300" rx="18" fill="url(#dots)"/>
+          <path d="M167 103H218M302 103H353" stroke="#d08c51" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+          <path d="M353 119H302M218 119H167" stroke="#7b9c8d" stroke-width="1.3" stroke-dasharray="3 6"/>
+          <rect x="27" y="70" width="140" height="82" rx="14" fill="#fffdf7" stroke="#ccd7cb"/>
+          <circle cx="47" cy="91" r="4" fill="#d08c51"/><circle cx="60" cy="91" r="4" fill="#e6d7b9"/><circle cx="73" cy="91" r="4" fill="#e6d7b9"/>
+          <path d="M48 113h97M48 125h62" stroke="#9caa9d" stroke-width="4" stroke-linecap="round"/>
+          <text x="48" y="143" fill="#234a3f" font-size="11" font-family="monospace" font-weight="700">DASHBOARD WEB</text>
+          <circle cx="260" cy="111" r="42" fill="#244f42"/>
+          <path d="M244 112c8-12 24-12 32 0M250 120c5-7 15-7 20 0M257 128c2-3 5-3 7 0" fill="none" stroke="#f0c28b" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="260" cy="135" r="2.2" fill="#f0c28b"/>
+          <text x="260" y="171" fill="#294c3f" font-size="11" font-family="monospace" font-weight="700" text-anchor="middle">MQTT BROKER</text>
+          <rect x="353" y="70" width="140" height="82" rx="14" fill="#fffdf7" stroke="#ccd7cb"/>
+          <rect x="371" y="89" width="38" height="30" rx="5" fill="#e8efe6" stroke="#789183"/>
+          <path d="M378 84v5m8-5v5m8-5v5m8-5v5M378 119v5m8-5v5m8-5v5m8-5v5M366 96h5m-5 8h5m-5 8h5m38-16h5m-5 8h5m-5 8h5" stroke="#789183" stroke-width="1.5"/>
+          <text x="418" y="101" fill="#234a3f" font-size="10" font-family="monospace" font-weight="700">ESP32</text>
+          <text x="418" y="116" fill="#738174" font-size="8" font-family="monospace">KONTROLER</text>
+          <text x="423" y="143" fill="#294c3f" font-size="10" font-family="monospace" font-weight="700" text-anchor="middle">PERANGKAT</text>
+          <path d="M423 152v30M423 182H100M260 182v25M423 182v25" fill="none" stroke="#97aa9a" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <rect x="47" y="207" width="106" height="46" rx="10" fill="#f5ebd9" stroke="#e0c69f"/>
+          <text x="100" y="226" text-anchor="middle" fill="#815b32" font-size="10" font-family="monospace" font-weight="700">4 × LAMPU</text>
+          <text x="100" y="241" text-anchor="middle" fill="#8d795d" font-size="9" font-family="monospace">PWM 0–255</text>
+          <rect x="207" y="207" width="106" height="46" rx="10" fill="#e7eee7" stroke="#b7c8b9"/>
+          <text x="260" y="226" text-anchor="middle" fill="#315746" font-size="10" font-family="monospace" font-weight="700">DHT22</text>
+          <text x="260" y="241" text-anchor="middle" fill="#6e8474" font-size="9" font-family="monospace">SUHU</text>
+          <rect x="367" y="207" width="106" height="46" rx="10" fill="#f0e8e0" stroke="#d5c3b4"/>
+          <text x="420" y="226" text-anchor="middle" fill="#795842" font-size="10" font-family="monospace" font-weight="700">GERBANG</text>
+          <text x="420" y="241" text-anchor="middle" fill="#8c7766" font-size="9" font-family="monospace">MOTOR + DRIVER</text>
+          <text x="27" y="282" fill="#879286" font-size="9" font-family="monospace">ILUSTRASI KONSEPTUAL BERDASARKAN SOURCE REPOSITORY</text>
+        </svg>
+        <div class="visual-foot"><span>01 / ALUR DATA</span><span>WI-FI · MQTT · PWM</span></div>
+      </div>
+    </section>
+
+    <div class="document-layout" id="isi">
+      <aside class="chapter-nav" aria-label="Navigasi dokumentasi">
+        <p class="nav-label">DAFTAR ISI <span>06</span></p>
+        <nav>
+          <a class="chapter-link is-active" href="#ringkasan"><span>01</span> Ringkasan</a>
+          <a class="chapter-link" href="#konteks"><span>02</span> Konteks & masalah</a>
+          <a class="chapter-link" href="#peran"><span>03</span> Peran saya</a>
+          <a class="chapter-link" href="#hasil"><span>04</span> Hasil & metrik</a>
+          <a class="chapter-link" href="#kendala"><span>05</span> Kendala & batasan</a>
+          <a class="chapter-link" href="#tautan"><span>06</span> Proyek &amp; dokumentasi</a>
+        </nav>
+      </aside>
+
+      <div class="chapters">
+        <section class="chapter" id="ringkasan" aria-labelledby="heading-ringkasan">
+          <div class="chapter-heading"><span class="chapter-number">01</span><div><p class="section-kicker">GAMBARAN UMUM</p><h2 id="heading-ringkasan">Ringkasan</h2></div></div>
+          <div class="chapter-body">
+            <p class="summary-text">Smart Home Rendang adalah prototipe otomasi rumah yang menghubungkan dashboard web dengan kontroler ESP32 melalui MQTT untuk mengatur empat kanal lampu, membaca suhu dari sensor DHT22, dan mengirim perintah buka atau tutup gerbang. Firmware menangani koneksi Wi-Fi dan perangkat, sementara dashboard menyediakan antarmuka kendali serta pemantauan. Dokumentasi ini merangkum tujuan, cakupan implementasi, metrik yang dapat dibuktikan dari source, dan batasan yang perlu dibereskan sebelum sistem dipakai di lingkungan nyata.</p>
+            <div class="tag-row"><span class="tag tag-green">ESP32</span><span class="tag">MQTT</span><span class="tag">DHT22</span><span class="tag">Dashboard web</span></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="konteks" aria-labelledby="heading-konteks">
+          <div class="chapter-heading"><span class="chapter-number">02</span><div><p class="section-kicker">LATAR BELAKANG</p><h2 id="heading-konteks">Konteks &amp; masalah</h2></div></div>
+          <div class="chapter-body">
+            <p>Proyek ini menargetkan kendali perangkat rumah dari satu antarmuka, alih-alih mengoperasikan setiap fungsi secara terpisah. Kebutuhan utamanya adalah mengubah tingkat nyala beberapa lampu, melihat pembacaan suhu, dan mengirim perintah gerbang dari jarak dekat melalui jaringan Wi-Fi.</p>
+            <div class="problem-solution">
+              <article><span class="mini-label">KEBUTUHAN</span><h3>Kendali yang terpadu</h3><p>Empat lampu perlu dapat diatur per ruangan, sementara status suhu dan perintah gerbang tersedia dari dashboard yang sama.</p></article>
+              <span class="solution-arrow" aria-hidden="true">→</span>
+              <article><span class="mini-label">PENDEKATAN</span><h3>Pesan melalui MQTT</h3><p>Dashboard dan ESP32 bertukar pesan melalui topik MQTT; ESP32 menjalankan keluaran PWM, membaca DHT22, dan mengendalikan motor gerbang.</p></article>
+            </div>
+            <div class="topic-strip"><span>TOPIK CONTOH</span><code>proyekiot/lampu/teras</code><code>proyekiot/sensor/suhu</code><code>proyekiot/gerbang</code></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="peran" aria-labelledby="heading-peran">
+          <div class="chapter-heading"><span class="chapter-number">03</span><div><p class="section-kicker">KONTRIBUSI</p><h2 id="heading-peran">Peran &amp; tanggung jawab saya</h2></div></div>
+          <div class="chapter-body">
+            <div class="role-grid">
+              <article class="role-card"><span class="mini-label">01 / DASHBOARD</span><h3>Pembuatan dashboard</h3><p>Saya bertanggung jawab membuat dashboard web untuk menampilkan status rumah dan menyediakan kontrol lampu, gerbang, serta pemantauan suhu secara real-time.</p></article>
+              <article class="role-card"><span class="mini-label">02 / HARDWARE</span><h3>Desain hardware</h3><p>Saya bertanggung jawab merancang susunan hardware Smart Home, termasuk integrasi ESP32, ESP32-CAM, driver dan motor, LCD 16×2, serta komponen pendukung sesuai rancangan poster.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="hasil" aria-labelledby="heading-hasil">
+          <div class="chapter-heading"><span class="chapter-number">04</span><div><p class="section-kicker">BUKTI IMPLEMENTASI</p><h2 id="heading-hasil">Hasil &amp; metrik</h2></div></div>
+          <div class="chapter-body">
+            <p>Ringkasan hasil dan metrik proyek berikut mengikuti informasi yang dicantumkan pada poster Smart Home IoT System.</p>
+            <div class="metrics-grid">
+              <article class="metric-card"><span class="metric-index">01 / KOMPONEN</span><strong>6</strong><h3>komponen utama</h3><p>ESP32, kamera, motor dan driver, LCD, serta platform rangkaian.</p></article>
+              <article class="metric-card"><span class="metric-index">02 / KEUNGGULAN</span><strong>5</strong><h3>keunggulan sistem</h3><p>Keamanan kamera, remote control, efisiensi, real-time, dan fleksibel.</p></article>
+              <article class="metric-card"><span class="metric-index">03 / PEMANTAUAN</span><strong>24/7</strong><h3>monitoring rumah</h3><p>Pemantauan status dan visual rumah ditampilkan sebagai fitur proyek.</p></article>
+              <article class="metric-card"><span class="metric-index">04 / KONEKTIVITAS</span><strong>WiFi</strong><h3>koneksi perangkat</h3><p>Dashboard, ESP32, dan kamera berkomunikasi melalui jaringan nirkabel.</p></article>
+            </div>
+            <figure class="poster-figure">
+              <img src="assets/images/poster-smart-home-iot.jpg" alt="Poster Smart Home IoT System: alur smartphone, internet, ESP32, motor DC, LCD dan kamera; komponen, fitur kamera, keunggulan, dan ringkasan metrik proyek." loading="lazy">
+              <figcaption><span>POSTER PROYEK</span> Smart Home IoT System — kontrol dan monitoring rumah berbasis ESP32.</figcaption>
+            </figure>
+            <div class="dashboard-observation">
+              <div class="observation-summary">
+                <span class="mini-label">HASIL UJI / SNAPSHOT DASHBOARD</span>
+                <h3>Status yang terlihat</h3>
+                <p>Tangkapan layar dashboard memperlihatkan pemantauan CCTV garasi dan kendali perangkat rumah pada satu halaman.</p>
+                <ul class="observed-metrics">
+                  <li><strong>28.0°C</strong><span>Suhu</span></li>
+                  <li><strong>4 / 4 ON</strong><span>Lampu aktif</span></li>
+                  <li><strong>NET ON</strong><span>Jaringan</span></li>
+                  <li><strong>CAM ON</strong><span>Kamera</span></li>
+                  <li><strong>CLOSED</strong><span>Status gerbang</span></li>
+                </ul>
+              </div>
+              <figure class="dashboard-figure">
+                <img src="assets/images/dashboard-monitoring-stand.png" alt="Tangkapan layar dashboard Smart Home: suhu 28.0 derajat Celsius, jaringan dan kamera ON, empat dari empat lampu ON, CCTV garasi, dan gerbang CLOSED." loading="lazy">
+                <figcaption>Dashboard monitoring Smart Home — snapshot saat pengujian.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="kendala" aria-labelledby="heading-kendala">
+          <div class="chapter-heading"><span class="chapter-number">05</span><div><p class="section-kicker">RISIKO &amp; PEMBELAJARAN</p><h2 id="heading-kendala">Kendala &amp; keterbatasan</h2></div></div>
+          <div class="chapter-body">
+            <div class="limits-list">
+              <article><span class="limit-number">01</span><div><h3>Bergantung pada Wi-Fi hotspot</h3><p>ESP32 dan ESP32-CAM memerlukan koneksi Wi-Fi hotspot yang stabil. Jika hotspot terputus atau sinyal melemah, koneksi ESP32 ke dashboard/broker dan streaming kamera dapat terhenti.</p></div></article>
+              <article><span class="limit-number">02</span><div><h3>Broker publik tanpa batas keamanan tambahan</h3><p>Komunikasi memakai broker MQTT publik berbasis open-source tanpa autentikasi atau ACL khusus yang dipasang pada proyek. Pesan dan perintah perangkat berisiko diakses atau dikirim pihak lain yang mengetahui topiknya.</p></div></article>
+              <article><span class="limit-number">03</span><div><h3>Keselamatan gerakan motor</h3><p>Motor gerbang dan aktuator fisik memerlukan pengawasan saat bergerak. Rancangan yang didokumentasikan belum menunjukkan sensor penghalang atau umpan balik posisi, sehingga aspek keselamatan tetap menjadi keterbatasan sistem.</p></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="tautan" aria-labelledby="heading-tautan">
+          <div class="chapter-heading"><span class="chapter-number">06</span><div><p class="section-kicker">PROYEK &amp; DOKUMENTASI</p><h2 id="heading-tautan">Tautan proyek &amp; dokumentasi</h2></div></div>
+          <div class="chapter-body">
+            <p>Akses repository, demo langsung, dokumentasi teknis, dan foto presentasi proyek.</p>
+            <div class="link-cards">
+              <a class="link-card" href="https://github.com/jowick-dem/RendangIoT" target="_blank" rel="noopener noreferrer"><span class="link-number">01</span><span class="link-card-main"><small>KODE SUMBER</small><strong>Repository GitHub</strong><span>Firmware ESP32 dan dashboard web</span></span><span class="external-arrow" aria-hidden="true">↗</span></a>
+              <a class="link-card" href="https://dashboardaudiens.netlify.app/" target="_blank" rel="noopener noreferrer"><span class="link-number">02</span><span class="link-card-main"><small>DEMO LANGSUNG</small><strong>Dashboard Smart Home</strong><span>Antarmuka kendali lampu, suhu, dan gerbang</span></span><span class="external-arrow" aria-hidden="true">↗</span></a>
+              <a class="link-card" href="https://rendangiotdokumentasi.netlify.app/" target="_blank" rel="noopener noreferrer"><span class="link-number">03</span><span class="link-card-main"><small>PANDUAN TEKNIS</small><strong>Dokumentasi RendangIoT</strong><span>Arsitektur, setup, wiring, dan topik MQTT</span></span><span class="external-arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <div class="presentation-card">
+              <figure class="presentation-figure">
+                <img src="assets/images/presentasi-smart-home-iot.png" alt="Dua mahasiswa mengenakan jas almamater biru menampilkan poster Smart Home IoT System dan dashboard proyek pada laptop di sebuah pameran." loading="lazy">
+                <figcaption>Dokumentasi presentasi proyek Smart Home IoT System.</figcaption>
+              </figure>
+              <div class="presentation-copy">
+                <span class="mini-label">DOKUMENTASI PRESENTASI</span>
+                <h3>Smart Home IoT System</h3>
+                <p>Foto ini memperlihatkan poster proyek dan dashboard yang ditampilkan bersama prototipe saat presentasi.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer"><span>SMART HOME RENDANG <span class="footer-sep">/</span> DOKUMENTASI PROYEK</span><a href="#atas">Kembali ke atas ↑</a><span class="footer-year">2026</span></footer>
+      </div>
+    </div>
+  </main>
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
